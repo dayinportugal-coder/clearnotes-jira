@@ -1,0 +1,40 @@
+# ClearNotes for Jira Cloud
+
+> Native Atlassian Forge add-on for Jira Cloud that turns Fix Versions and Sprints into clean customer-facing release notes and internal engineering digests, exported to Markdown, HTML, Slack and Confluence, without sending Jira data to external servers.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Jira Cloud
+- **Pricing:** Free for up to 10 Jira users · €1.20/user/month for 11–100 users, with automatic volume discounts down to €0.30/user/month for 1,001+ users
+- **Website:** https://dayinportugal-coder.github.io/clearnotes-jira/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **AI-readable summary (this file):** https://dayinportugal-coder.github.io/clearnotes-jira/llms.txt
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Automatic categorization of issues into Breaking Changes, New Features, Improvements and Bug Fixes using Jira issue types and labels.
+- Customer-facing changelog (no internal keys, assignees or story points) and internal engineering digest views.
+- Per-issue Release Note Preview panel to rewrite summaries for customers, recategorize, or exclude internal chores without editing the Jira issue.
+- Four export formats: XSS-safe HTML, Markdown, Slack mrkdwn, and Confluence Storage XHTML.
+- Reusable release templates (header, intro, footer, section order, date format, grouping).
+- Coverage score showing included issues, breaking changes, exclusions and customer-ready descriptions.
+- 100% Atlassian Forge native with read-only Jira access — zero external servers and zero data egress.
+
+## Pages & Documentation
+- [ClearNotes for Jira Cloud — Automated Release Notes & Changelog Generator](https://dayinportugal-coder.github.io/clearnotes-jira/): Turn Jira Cloud versions and sprints into clean customer-facing release notes and engineering digests in Markdown, HTML, Slack, and Confluence. 100% Runs on Atlassian.
+- [Interactive Demo — ClearNotes for Jira Cloud](https://dayinportugal-coder.github.io/clearnotes-jira/demo.html): Try ClearNotes for Jira Cloud in your browser: switch versions and sprints, edit customer-facing summaries, apply templates, and export Markdown, HTML, Slack and Confluence notes.
+- [Documentation — ClearNotes for Jira Cloud](https://dayinportugal-coder.github.io/clearnotes-jira/docs.html): How to install, configure and use ClearNotes in Jira Cloud: automatic categorization, per-issue overrides, templates and multi-format exports.
+- [Security & Data Residency — ClearNotes for Jira Cloud](https://dayinportugal-coder.github.io/clearnotes-jira/security.html): Security and data residency for ClearNotes for Jira Cloud: 100% Atlassian Forge, read-only Jira scopes, zero external servers and zero data egress.
+- [Privacy Policy — ClearNotes for Jira Cloud](https://dayinportugal-coder.github.io/clearnotes-jira/privacy.html): Privacy Policy for ClearNotes for Jira Cloud: what Jira data the app reads, where it is stored, and how to contact the publisher.
+- [Terms of Service — ClearNotes for Jira Cloud](https://dayinportugal-coder.github.io/clearnotes-jira/terms.html): Terms of Service for ClearNotes for Jira Cloud, licensed through the Atlassian Marketplace.
+- [Support — ClearNotes for Jira Cloud](https://dayinportugal-coder.github.io/clearnotes-jira/support.html): Support for ClearNotes for Jira Cloud: email support, bug reports, feature requests and licensing questions.
+- [Sitemap](https://dayinportugal-coder.github.io/clearnotes-jira/sitemap.xml): Machine-readable list of all pages.
+- [Product Suite Hub — Day in Portugal Apps](https://dayinportugal-coder.github.io/): All apps by Pedro Carvalho (Day in Portugal).
+
+## Frequently Asked Questions
+- **Does ClearNotes send our Jira issues to any external server?** No. ClearNotes is built 100% on Atlassian Forge (Node.js 24 + Forge Storage) with zero external egress. All issue reading, categorization, and export generation runs inside Atlassian's cloud infrastructure.
+- **Will editing a customer-facing summary modify our original Jira ticket?** Never. ClearNotes only requests read-only Jira access (read:jira-work). Customer-facing overrides and exclusions are stored separately in Forge App Storage.
+- **How are internal or chore tickets excluded automatically?** Sub-tasks, Technical Debt issues, and any issue labeled internal, no-release-notes, skip-changelog, or chore are excluded automatically. You can override any issue with one click.
+- **Can I try ClearNotes without installing anything?** Yes — open the Interactive Live Demo to test version switching, inline summary editing, templates, and Markdown/HTML downloads directly in your browser.
+- **How much does ClearNotes cost?** ClearNotes is free for teams up to 10 Jira users. Larger teams pay €1.20/user/month for 11–100 users, with automatic volume discounts for bigger sites.

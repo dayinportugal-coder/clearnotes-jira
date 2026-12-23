@@ -7,6 +7,28 @@
   <meta name="description" content="Turn Jira Cloud versions and sprints into clean customer-facing release notes and engineering digests in Markdown, HTML, Slack, and Confluence. 100% Runs on Atlassian." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearnotes-jira/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ClearNotes for Jira Cloud" />
+  <meta property="og:title" content="ClearNotes for Jira Cloud — Automated Release Notes &amp; Changelog Generator" />
+  <meta property="og:description" content="Turn Jira Cloud versions and sprints into clean customer-facing release notes and engineering digests in Markdown, HTML, Slack, and Confluence. 100% Runs on Atlassian." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearnotes-jira/" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearnotes-jira/assets/screenshots/01-release-builder-markdown.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ClearNotes for Jira Cloud — Automated Release Notes &amp; Changelog Generator" />
+  <meta name="twitter:description" content="Turn Jira Cloud versions and sprints into clean customer-facing release notes and engineering digests in Markdown, HTML, Slack, and Confluence. 100% Runs on Atlassian." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/clearnotes-jira/assets/screenshots/01-release-builder-markdown.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClearNotes for Jira Cloud", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Cloud", "url": "https://dayinportugal-coder.github.io/clearnotes-jira/", "description": "Native Atlassian Forge add-on for Jira Cloud that turns Fix Versions and Sprints into clean customer-facing release notes and internal engineering digests, exported to Markdown, HTML, Slack and Confluence, without sending Jira data to external servers.", "offers": [{"@type": "Offer", "name": "Free (up to 10 users)", "price": "0", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "11–100 users (per user / month)", "price": "1.20", "priceCurrency": "EUR"}], "publisher": {"@type": "Organization", "name": "Day in Portugal", "url": "https://dayinportugal-coder.github.io/", "email": "mailto:dayinportugal@gmail.com"}, "author": {"@type": "Person", "name": "Pedro Carvalho", "url": "https://dayinportugal-coder.github.io/", "email": "mailto:dayinportugal@gmail.com"}, "screenshot": "https://dayinportugal-coder.github.io/clearnotes-jira/assets/screenshots/01-release-builder-markdown.png"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does ClearNotes send our Jira issues to any external server?", "acceptedAnswer": {"@type": "Answer", "text": "No. ClearNotes is built 100% on Atlassian Forge (Node.js 24 + Forge Storage) with zero external egress. All issue reading, categorization, and export generation runs inside Atlassian's cloud infrastructure."}}, {"@type": "Question", "name": "Will editing a customer-facing summary modify our original Jira ticket?", "acceptedAnswer": {"@type": "Answer", "text": "Never. ClearNotes only requests read-only Jira access (read:jira-work). Customer-facing overrides and exclusions are stored separately in Forge App Storage."}}, {"@type": "Question", "name": "How are internal or chore tickets excluded automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Sub-tasks, Technical Debt issues, and any issue labeled internal, no-release-notes, skip-changelog, or chore are excluded automatically. You can override any issue with one click."}}, {"@type": "Question", "name": "Can I try ClearNotes without installing anything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — open the Interactive Live Demo to test version switching, inline summary editing, templates, and Markdown/HTML downloads directly in your browser."}}, {"@type": "Question", "name": "How much does ClearNotes cost?", "acceptedAnswer": {"@type": "Answer", "text": "ClearNotes is free for teams up to 10 Jira users. Larger teams pay €1.20/user/month for 11–100 users, with automatic volume discounts for bigger sites."}}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Day in Portugal Apps", "item": "https://dayinportugal-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ClearNotes", "item": "https://dayinportugal-coder.github.io/clearnotes-jira/"}]}
+  </script>
 </head>
 <body>
 <header class="site-header">
