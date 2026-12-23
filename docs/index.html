@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearNotes for Jira Cloud — Automated Release Notes &amp; Changelog Generator</title>
+  <meta name="description" content="Turn Jira Cloud versions and sprints into clean customer-facing release notes and engineering digests in Markdown, HTML, Slack, and Confluence. 100% Runs on Atlassian." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CN</span>
+      <span>ClearNotes</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Jira Cloud</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="docs.html">Docs</a>
+      <a href="security.html">Security</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <span class="badge">Runs on Atlassian · Zero Data Egress</span>
+  <h1>Automated Release Notes &amp; Changelogs for Jira Cloud</h1>
+  <p class="lead">
+    Stop copying Jira tickets into docs every Friday. ClearNotes categorizes your Fix Versions and Sprints automatically, lets product managers polish customer-facing summaries right inside Jira, and exports to Markdown, HTML, Slack, and Confluence in one click.
+  </p>
+  <div class="cta-row">
+    <a class="btn primary" href="demo.html">Open Interactive Demo</a>
+    <a class="btn" href="docs.html">Read Documentation</a>
+    <a class="btn" href="security.html">Security &amp; Scopes</a>
+  </div>
+
+  <div class="trust-strip">
+    <span><strong>100% Forge Native</strong> — zero external servers</span>
+    <span><strong>Read-Only Jira Scope</strong> — <code>read:jira-work</code> + <code>storage:app</code></span>
+    <span><strong>Free up to 10 users</strong> — €1.20/user/mo above 10</span>
+    <span><strong>4 Export Formats</strong> — Markdown, HTML, Slack, Confluence</span>
+  </div>
+
+  <h2>Built for Product &amp; Engineering Teams</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Automatic Issue Categorization</h3>
+      <p>Groups issues into Breaking Changes, New Features, Improvements, and Bug Fixes using Jira issue types and labels (<code>breaking-change</code>, <code>internal</code>, <code>no-release-notes</code>).</p>
+    </div>
+    <div class="card">
+      <h3>Customer vs. Internal Audience</h3>
+      <p>Switch between a clean Customer-Facing changelog (no internal keys, assignees, or story points) and an Internal Engineering digest with keys, components, and PR notes.</p>
+    </div>
+    <div class="card">
+      <h3>Inline Issue Panel Overrides</h3>
+      <p>Every Jira issue gets a native Release Note Preview panel. Rewrite jargon into customer-ready copy, recategorize, or exclude internal chores without editing the Jira summary.</p>
+    </div>
+    <div class="card">
+      <h3>4 Ready-to-Paste Formats</h3>
+      <p>Export XSS-safe Customer HTML, GitHub/Docs Markdown (<code>.md</code>), Slack mrkdwn with section badges, or Confluence Storage XHTML with native info and status macros.</p>
+    </div>
+    <div class="card">
+      <h3>Reusable Release Templates</h3>
+      <p>Save header, intro, footer, section order, date format (ISO, EU, Long), and group-by (Category or Component) templates directly in Atlassian Forge Storage.</p>
+    </div>
+    <div class="card">
+      <h3>Customer-Ready Coverage Score</h3>
+      <p>See release health at a glance: total included issues, breaking changes, excluded chores, and the percentage of items with clean customer-facing descriptions.</p>
+    </div>
+  </div>
+
+  <h2>Product Preview</h2>
+  <div class="screenshot-grid">
+    <figure class="screenshot-card">
+      <img src="assets/screenshots/01-release-builder-markdown.png" alt="ClearNotes Release Builder with Markdown export" loading="lazy" />
+      <figcaption><strong>Release Builder &amp; Markdown Export</strong>Select any Fix Version or Sprint, filter categories, and copy or download clean Markdown.</figcaption>
+    </figure>
+    <figure class="screenshot-card">
+      <img src="assets/screenshots/02-customer-html-preview.png" alt="Customer-facing HTML release note preview" loading="lazy" />
+      <figcaption><strong>Customer-Facing HTML Preview</strong>XSS-safe, styled HTML ready for help centers, status pages, and customer newsletters.</figcaption>
+    </figure>
+    <figure class="screenshot-card">
+      <img src="assets/screenshots/03-issue-overrides-exclusions.png" alt="Per-issue overrides and exclusion controls" loading="lazy" />
+      <figcaption><strong>Issue Overrides &amp; Exclusions</strong>Edit customer-facing summaries inline and toggle internal chores out of public notes.</figcaption>
+    </figure>
+    <figure class="screenshot-card">
+      <img src="assets/screenshots/04-templates-slack-export.png" alt="Saved templates and Slack mrkdwn export" loading="lazy" />
+      <figcaption><strong>Reusable Templates &amp; Slack / Confluence</strong>Customize release headers, date formats, and component grouping for every audience.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Simple, Transparent Pricing (in Euros €)</h2>
+  <p style="color:var(--text-secondary);margin-top:0;">Free forever for small teams up to 10 Jira users. Volume discounts apply automatically as your workspace grows.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Jira Cloud User Tier</th>
+          <th>Monthly Price (€)</th>
+          <th>Annual Price (10× Monthly)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Up to 10 users</td>
+          <td><strong>Free (€0)</strong></td>
+          <td><strong>Free (€0)</strong></td>
+        </tr>
+        <tr>
+          <td>11–100 users</td>
+          <td><strong>€1.20</strong> / user / month</td>
+          <td><strong>€12.00</strong> / user / year</td>
+        </tr>
+        <tr>
+          <td>101–250 users</td>
+          <td><strong>€0.90</strong> / user / month</td>
+          <td><strong>€9.00</strong> / user / year</td>
+        </tr>
+        <tr>
+          <td>251–1,000 users</td>
+          <td><strong>€0.55</strong> / user / month</td>
+          <td><strong>€5.50</strong> / user / year</td>
+        </tr>
+        <tr>
+          <td>1,001+ users</td>
+          <td><strong>€0.30</strong> / user / month</td>
+          <td><strong>€3.00</strong> / user / year</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>Does ClearNotes send our Jira issues to any external server?</h3>
+    <p>No. ClearNotes is built 100% on Atlassian Forge (<code>nodejs24.x</code> + Forge Storage) with zero external egress. All issue reading, categorization, and export generation runs inside Atlassian's cloud infrastructure.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Will editing a customer-facing summary modify our original Jira ticket?</h3>
+    <p>Never. ClearNotes only requests read-only Jira access (<code>read:jira-work</code>). Customer-facing overrides and exclusions are stored separately in Forge App Storage.</p>
+  </div>
+  <div class="faq-item">
+    <h3>How are internal or chore tickets excluded automatically?</h3>
+    <p>Sub-tasks, Technical Debt issues, and any issue labeled <code>internal</code>, <code>no-release-notes</code>, <code>skip-changelog</code>, or <code>chore</code> are excluded automatically. You can override any issue with one click.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I try ClearNotes without installing anything?</h3>
+    <p>Yes — open the <a href="demo.html">Interactive Live Demo</a> to test version switching, inline summary editing, templates, and <code>.md</code>/<code>.html</code> downloads directly in your browser.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Pedro Carvalho · Day in Portugal · Built 100% on Atlassian Forge</div>
+    <div class="footer-links">
+      <a href="docs.html">Documentation</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

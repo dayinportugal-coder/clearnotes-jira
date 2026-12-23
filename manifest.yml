@@ -1,0 +1,36 @@
+modules:
+  jira:projectPage:
+    - key: clearnotes-project-page
+      resource: project-page-ui
+      render: native
+      resolver:
+        function: clearnotes-resolver
+      title: ClearNotes — Release Notes
+  jira:issuePanel:
+    - key: clearnotes-issue-panel
+      resource: issue-panel-ui
+      render: native
+      resolver:
+        function: clearnotes-resolver
+      title: Release Note Preview
+      icon: resource:clearnotes-assets;clearnotes-icon.svg
+  function:
+    - key: clearnotes-resolver
+      handler: index.handler
+resources:
+  - key: project-page-ui
+    path: src/frontend/projectPage.tsx
+  - key: issue-panel-ui
+    path: src/frontend/issuePanel.tsx
+  - key: clearnotes-assets
+    path: static/assets
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+app:
+  licensing:
+    enabled: true
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

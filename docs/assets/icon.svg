@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ClearNotes Icon">
+  <defs>
+    <linearGradient id="cn-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0052CC"/>
+      <stop offset="100%" stop-color="#0C66E4"/>
+    </linearGradient>
+    <linearGradient id="cn-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#579DFF"/>
+      <stop offset="100%" stop-color="#388BFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#cn-bg)"/>
+  <!-- Document card -->
+  <rect x="114" y="88" width="244" height="336" rx="28" fill="#FFFFFF"/>
+  <!-- Top pill badge -->
+  <rect x="148" y="132" width="96" height="26" rx="13" fill="#DEEBFF"/>
+  <rect x="164" y="141" width="64" height="8" rx="4" fill="#0052CC"/>
+  <!-- Release note lines -->
+  <circle cx="158" cy="202" r="9" fill="#0052CC"/>
+  <rect x="182" y="194" width="142" height="16" rx="8" fill="#172B4D"/>
+  <circle cx="158" cy="252" r="9" fill="#22A06B"/>
+  <rect x="182" y="244" width="124" height="16" rx="8" fill="#44546F"/>
+  <circle cx="158" cy="302" r="9" fill="#E2B203"/>
+  <rect x="182" y="294" width="136" height="16" rx="8" fill="#44546F"/>
+  <circle cx="158" cy="352" r="9" fill="#E34935"/>
+  <rect x="182" y="344" width="92" height="16" rx="8" fill="#626F86"/>
+  <!-- Floating release tag / sparkle badge -->
+  <circle cx="364" cy="348" r="68" fill="#172B4D"/>
+  <circle cx="364" cy="348" r="56" fill="url(#cn-accent)"/>
+  <path d="M342 348l15 15 30-32" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

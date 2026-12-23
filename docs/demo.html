@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Demo — ClearNotes for Jira Cloud</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { background: #f4f5f7; }
+    .demo-shell {
+      max-width: 1240px;
+      margin: 18px auto 32px;
+      padding: 0 16px;
+    }
+    .jira-frame {
+      background: #ffffff;
+      border: 1px solid #dfe1e6;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(9, 30, 66, 0.08);
+    }
+    .jira-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid #dfe1e6;
+      background: #ffffff;
+    }
+    .jira-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .jira-app-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: #0052cc;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .jira-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #172b4d;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .jira-crumb {
+      font-size: 12px;
+      color: #626f86;
+    }
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .select-input, .text-input, .textarea-input {
+      font-family: var(--font);
+      font-size: 13.5px;
+      color: #172b4d;
+      background: #ffffff;
+      border: 1px solid #dfe1e6;
+      border-radius: 4px;
+      padding: 6px 10px;
+    }
+    .select-input:focus, .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: #0c66e4;
+      box-shadow: 0 0 0 2px rgba(12, 102, 228, 0.16);
+    }
+    .segmented {
+      display: inline-flex;
+      border: 1px solid #dfe1e6;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f4f5f7;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #44546f;
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: #0052cc;
+      color: #ffffff;
+    }
+    .mode-tabs {
+      display: flex;
+      gap: 20px;
+      padding: 0 18px;
+      border-bottom: 1px solid #dfe1e6;
+      background: #fafbfc;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 2px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #44546f;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      color: #0c66e4;
+      border-bottom-color: #0c66e4;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(110px, 1fr));
+      gap: 10px;
+      padding: 12px 18px;
+      background: #f4f5f7;
+      border-bottom: 1px solid #dfe1e6;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #dfe1e6;
+      border-radius: 5px;
+      padding: 9px 12px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #626f86;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #172b4d;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .kpi-val.accent { color: #0052cc; }
+    .kpi-val.green { color: #006644; }
+    .kpi-val.red { color: #bf2600; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 540px;
+    }
+    .pane-left {
+      border-right: 1px solid #dfe1e6;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pane-right {
+      padding: 14px 16px;
+      background: #fafbfc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      border: 1px solid #dfe1e6;
+      background: #ffffff;
+      color: #44546f;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: #deebff;
+      border-color: #0c66e4;
+      color: #0052cc;
+    }
+    .issue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 490px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .issue-row {
+      border: 1px solid #dfe1e6;
+      border-radius: 5px;
+      padding: 9px 11px;
+      background: #ffffff;
+      transition: border-color 0.12s ease;
+    }
+    .issue-row.excluded {
+      background: #f4f5f7;
+      opacity: 0.78;
+    }
+    .issue-row.editing {
+      border-color: #0c66e4;
+      box-shadow: 0 0 0 2px rgba(12, 102, 228, 0.12);
+    }
+    .issue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .issue-left-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .issue-key {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0052cc;
+      background: #deebff;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .issue-summary {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #172b4d;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .issue-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: #626f86;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .cat-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .cat-breaking { background: #ffebe6; color: #bf2600; }
+    .cat-feature { background: #deebff; color: #0747a6; }
+    .cat-improvement { background: #e3fcef; color: #006644; }
+    .cat-fix { background: #fff0b3; color: #7f5f01; }
+    .cat-excluded { background: #ebecf0; color: #42526e; }
+
+    .inline-editor {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #dfe1e6;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .inline-editor label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #44546f;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .output-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .format-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: #ebecf0;
+      padding: 3px;
+      border-radius: 5px;
+    }
+    .format-tab {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #44546f;
+      cursor: pointer;
+    }
+    .format-tab.active {
+      background: #ffffff;
+      color: #0052cc;
+      box-shadow: 0 1px 2px rgba(9, 30, 66, 0.12);
+    }
+    .export-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .output-code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: #ffffff;
+      border: 1px solid #dfe1e6;
+      border-radius: 5px;
+      padding: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 480px;
+      overflow-y: auto;
+      color: #172b4d;
+      margin: 0;
+    }
+    .output-html-preview {
+      background: #ffffff;
+      border: 1px solid #dfe1e6;
+      border-radius: 5px;
+      padding: 18px 20px;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #172b4d;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+    .template-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #44546f;
+      margin-bottom: 4px;
+    }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%;
+    }
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .pane-left { border-right: none; border-bottom: 1px solid #dfe1e6; }
+      .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CN</span>
+      <span>ClearNotes</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">Interactive Jira Sandbox</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="demo.html" aria-current="page">Live Demo</a>
+      <a href="docs.html">Docs</a>
+      <a href="security.html">Security</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="demo-shell">
+  <div class="jira-frame">
+    <div class="jira-topbar">
+      <div class="jira-title-group">
+        <span class="jira-app-icon">CN</span>
+        <div>
+          <div class="jira-crumb">Projects / Orbit Cloud (ORB) / ClearNotes — Release Notes</div>
+          <h1 class="jira-title">Release Notes &amp; Changelog Builder</h1>
+        </div>
+      </div>
+
+      <div class="toolbar-controls">
+        <select id="releaseSelect" class="select-input" aria-label="Select Release"></select>
+        <select id="templateSelect" class="select-input" aria-label="Select Template"></select>
+        <div class="segmented" role="group" aria-label="Audience mode">
+          <button id="btnAudienceCustomer" type="button" class="active">Customer-Facing</button>
+          <button id="btnAudienceInternal" type="button">Internal / Eng</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mode-tabs" role="tablist">
+      <button id="tabBuilder" type="button" class="mode-tab active" role="tab" aria-selected="true">Release Builder &amp; Issues</button>
+      <button id="tabTemplates" type="button" class="mode-tab" role="tab" aria-selected="false">Templates &amp; Formatting</button>
+    </div>
+
+    <div id="kpiStrip" class="kpi-strip"></div>
+
+    <div class="workspace-grid">
+      <section class="pane-left" id="leftPane"></section>
+      <section class="pane-right">
+        <div class="output-header">
+          <div class="format-tabs" role="tablist" aria-label="Export format">
+            <button type="button" class="format-tab active" data-format="markdown">Markdown</button>
+            <button type="button" class="format-tab" data-format="html">HTML Preview</button>
+            <button type="button" class="format-tab" data-format="slack">Slack</button>
+            <button type="button" class="format-tab" data-format="confluence">Confluence</button>
+          </div>
+          <div class="export-actions">
+            <button id="btnCopy" type="button" class="btn sm">Copy</button>
+            <button id="btnDownloadMd" type="button" class="btn sm">.md</button>
+            <button id="btnDownloadHtml" type="button" class="btn sm primary">.html</button>
+          </div>
+        </div>
+        <div id="outputContainer"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const RELEASES = [{"id":"v2.14.0","name":"v2.14.0","subtitle":"Fix Version · Released","releaseDate":"2026-12-23","projectKey":"ORB","projectName":"Orbit Cloud","issues":[{"key":"ORB-401","summary":"Webhook v1 unsigned payloads deprecated in favor of HMAC-SHA256 v2 envelopes","issueType":"Story","status":"Done","labels":["breaking-change","api"],"components":["Webhooks"],"assignee":"Tiago Costa","storyPoints":8,"prNote":"PR #1184","customerNote":"Rotate webhook signing secrets in Workspace Settings before January 31, 2027."},{"key":"ORB-402","summary":"Role-based SAML group mapping for Okta and Entra ID workspaces","issueType":"Story","status":"Done","labels":["feature","security"],"components":["Identity"],"assignee":"Ana Silva","storyPoints":8,"prNote":"PR #1190"},{"key":"ORB-403","summary":"Scheduled PDF executive digest exports for project administrators","issueType":"Story","status":"Done","labels":["feature"],"components":["Reporting"],"assignee":"Marta Neves","storyPoints":5,"prNote":"PR #1196"},{"key":"ORB-404","summary":"Multi-currency invoice preview supporting EUR, GBP, and CHF formatting","issueType":"Story","status":"Done","labels":["feature","billing"],"components":["Billing"],"assignee":"Diogo Almeida","storyPoints":5,"prNote":"PR #1201"},{"key":"ORB-405","summary":"Reduce board query latency by 42% on projects with over 25,000 issues","issueType":"Improvement","status":"Done","labels":["perf"],"components":["Search"],"assignee":"Bruno Lima","storyPoints":5,"prNote":"PR #1205"},{"key":"ORB-406","summary":"Keyboard shortcut palette for filtering sprints and bulk-editing labels","issueType":"Improvement","status":"Done","labels":["ux"],"components":["Workspace UI"],"assignee":"Ines Rocha","storyPoints":3,"prNote":"PR #1209"},{"key":"ORB-407","summary":"Compact table density toggle in Audit Log and API Token views","issueType":"Task","status":"Done","labels":["improvement"],"components":["Workspace UI"],"assignee":"Ines Rocha","storyPoints":2,"prNote":"PR #1211"},{"key":"ORB-408","summary":"Fix timezone offset drift when exporting weekly compliance schedules","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["Reporting"],"assignee":"Marta Neves","storyPoints":3,"prNote":"PR #1214"},{"key":"ORB-409","summary":"Resolve duplicate Slack notification triggers after rapid status transitions","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["Webhooks"],"assignee":"Tiago Costa","storyPoints":3,"prNote":"PR #1218"},{"key":"ORB-410","summary":"Prevent CSV import truncation on UTF-8 accented customer names","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["Billing"],"assignee":"Diogo Almeida","storyPoints":2,"prNote":"PR #1220"},{"key":"ORB-411","summary":"[TECH] Upgrade GitHub Actions runner image to Node 24 LTS","issueType":"Task","status":"Done","labels":["internal"],"components":["Platform"],"assignee":"Sofia Reis","storyPoints":2,"prNote":"PR #1222"},{"key":"ORB-412","summary":"Backfill staging synthetic seed snapshots for load testing","issueType":"Sub-task","status":"Done","labels":["no-release-notes"],"components":["Platform"],"assignee":"Sofia Reis","storyPoints":1,"prNote":"PR #1225"}]},{"id":"v2.13.0","name":"v2.13.0","subtitle":"Fix Version · Released","releaseDate":"2026-12-09","projectKey":"ORB","projectName":"Orbit Cloud","issues":[{"key":"ORB-371","summary":"REST API v1 pagination cursor parameter renamed from offset to nextCursor","issueType":"Story","status":"Done","labels":["breaking-change","api"],"components":["API"],"assignee":"Tiago Costa","storyPoints":5,"prNote":"PR #1112"},{"key":"ORB-372","summary":"Custom retention policies for workspace audit trails (90 to 730 days)","issueType":"Story","status":"Done","labels":["feature"],"components":["Identity"],"assignee":"Ana Silva","storyPoints":8,"prNote":"PR #1118"},{"key":"ORB-373","summary":"One-click Confluence Storage export for sprint review summaries","issueType":"Story","status":"Done","labels":["feature"],"components":["Reporting"],"assignee":"Marta Neves","storyPoints":5,"prNote":"PR #1124"},{"key":"ORB-374","summary":"Faster incremental re-indexing when bulk-moving issues across projects","issueType":"Improvement","status":"Done","labels":["perf"],"components":["Search"],"assignee":"Bruno Lima","storyPoints":5,"prNote":"PR #1130"},{"key":"ORB-375","summary":"Clearer permission error banners when read-only members attempt edits","issueType":"Improvement","status":"Done","labels":["ux"],"components":["Workspace UI"],"assignee":"Ines Rocha","storyPoints":2,"prNote":"PR #1133"},{"key":"ORB-376","summary":"Fix Safari clipboard copy failure inside embedded iframe dialogs","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["Workspace UI"],"assignee":"Ines Rocha","storyPoints":2,"prNote":"PR #1138"},{"key":"ORB-377","summary":"Correct VAT rounding edge case on prorated mid-cycle seat upgrades","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["Billing"],"assignee":"Diogo Almeida","storyPoints":3,"prNote":"PR #1141"},{"key":"ORB-378","summary":"Resolve stale OAuth refresh token loop after password reset","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["Identity"],"assignee":"Ana Silva","storyPoints":3,"prNote":"PR #1145"},{"key":"ORB-379","summary":"chore(deps): bump vitest and eslint devDependencies across monorepo","issueType":"Task","status":"Done","labels":["chore"],"components":["Platform"],"assignee":"Sofia Reis","storyPoints":1,"prNote":"PR #1149"},{"key":"ORB-380","summary":"Archive deprecated telemetry feature flags from config schema","issueType":"Technical Debt","status":"Done","labels":["internal"],"components":["Platform"],"assignee":"Bruno Lima","storyPoints":2,"prNote":"PR #1152"}]},{"id":"Sprint 42","name":"Sprint 42","subtitle":"Active Sprint · Dec 10–23","releaseDate":"2026-12-23","projectKey":"ORB","projectName":"Orbit Cloud","issues":[{"key":"ORB-431","summary":"Granular IP allowlist management per workspace environment","issueType":"Story","status":"Done","labels":["feature","security"],"components":["Identity"],"assignee":"Ana Silva","storyPoints":8,"prNote":"PR #1231"},{"key":"ORB-432","summary":"Interactive diff viewer for comparing consecutive release note drafts","issueType":"Story","status":"Done","labels":["feature"],"components":["Reporting"],"assignee":"Marta Neves","storyPoints":5,"prNote":"PR #1234"},{"key":"ORB-433","summary":"Support dark-mode syntax highlighting in exported HTML code snippets","issueType":"Improvement","status":"Done","labels":["ux"],"components":["Workspace UI"],"assignee":"Ines Rocha","storyPoints":3,"prNote":"PR #1238"},{"key":"ORB-434","summary":"Cache Jira project version metadata to speed up initial page load","issueType":"Improvement","status":"Done","labels":["perf"],"components":["API"],"assignee":"Bruno Lima","storyPoints":3,"prNote":"PR #1241"},{"key":"ORB-435","summary":"Streamline empty-state onboarding checklist for newly created projects","issueType":"Improvement","status":"Done","labels":["ux"],"components":["Workspace UI"],"assignee":"Ines Rocha","storyPoints":2,"prNote":"PR #1244"},{"key":"ORB-436","summary":"Fix broken anchor links when section headings contain colons","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["Reporting"],"assignee":"Marta Neves","storyPoints":2,"prNote":"PR #1247"},{"key":"ORB-437","summary":"Prevent race condition when two editors save the same template simultaneously","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["API"],"assignee":"Tiago Costa","storyPoints":5,"prNote":"PR #1250"},{"key":"ORB-438","summary":"Handle missing assignee avatar URLs gracefully in internal digest view","issueType":"Bug","status":"Done","labels":["bugfix"],"components":["Workspace UI"],"assignee":"Diogo Almeida","storyPoints":1,"prNote":"PR #1252"},{"key":"ORB-439","summary":"[WIP] Benchmark Redis connection pooling under burst traffic","issueType":"Task","status":"Done","labels":["improvement"],"components":["Platform"],"assignee":"Sofia Reis","storyPoints":3,"prNote":"PR #1255"},{"key":"ORB-440","summary":"Rotate internal staging TLS certificates for integration test suite","issueType":"Task","status":"Done","labels":["internal"],"components":["Platform"],"assignee":"Sofia Reis","storyPoints":2,"prNote":"PR #1258"}]}];
+
+  const DEFAULT_TEMPLATES = [
+    {
+      id: "saas-changelog",
+      name: "Customer Changelog",
+      headerTitle: "{{projectName}} {{version}} Release Notes",
+      introText: "Here is what shipped in {{version}}. All updates are live across your workspace with zero downtime.",
+      footerText: "Questions or feedback on this release? Reach our team via the in-app support portal.",
+      sectionOrder: ["breaking", "feature", "improvement", "fix"],
+      dateFormat: "long",
+      groupBy: "category",
+      includeStatsBanner: true
+    },
+    {
+      id: "enterprise-bulletin",
+      name: "Enterprise Release Bulletin",
+      headerTitle: "Release Bulletin — {{version}} ({{date}})",
+      introText: "This bulletin summarizes production changes delivered in {{version}}, highlighting breaking API updates first for administrator review.",
+      footerText: "For migration guides and compliance documentation, consult your workspace administrator portal.",
+      sectionOrder: ["breaking", "feature", "fix", "improvement"],
+      dateFormat: "iso",
+      groupBy: "category",
+      includeStatsBanner: true
+    },
+    {
+      id: "engineering-digest",
+      name: "Engineering Sprint Digest",
+      headerTitle: "{{projectKey}} Engineering Digest — {{version}}",
+      introText: "Component-grouped technical summary of completed Jira issues, story points, and PR references for {{version}}.",
+      footerText: "Generated automatically by ClearNotes for Jira Cloud.",
+      sectionOrder: ["breaking", "feature", "improvement", "fix"],
+      dateFormat: "eu",
+      groupBy: "component",
+      includeStatsBanner: true
+    }
+  ];
+
+  const CATEGORY_LABELS = {
+    breaking: "Breaking Changes",
+    feature: "New Features",
+    improvement: "Improvements",
+    fix: "Bug Fixes",
+    excluded: "Excluded (Internal)"
+  };
+
+  const EXCLUDED_LABELS = new Set(["internal", "no-release-notes", "skip-changelog", "chore"]);
+  const EXCLUDED_TYPES = new Set(["sub-task", "subtask", "chore", "technical debt"]);
+  const BREAKING_LABELS = new Set(["breaking-change", "breaking", "major-change"]);
+  const FIX_TYPES = new Set(["bug", "defect", "incident", "problem"]);
+  const FIX_LABELS = new Set(["bug", "bugfix", "hotfix", "fix"]);
+  const FEATURE_TYPES = new Set(["story", "new feature", "feature", "epic"]);
+  const FEATURE_LABELS = new Set(["feature", "new-feature"]);
+  const INTERNAL_PREFIX = /^(\[(?:tech|wip|internal|chore|ci|dev)\]|(?:chore|refactor|ci|build|test)\s*(?:\([^)]+\))?:)/i;
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  const state = {
+    releaseId: RELEASES[0].id,
+    templateId: DEFAULT_TEMPLATES[0].id,
+    templates: DEFAULT_TEMPLATES.map((t) => ({ ...t, sectionOrder: [...t.sectionOrder] })),
+    audience: "customer",
+    format: "markdown",
+    view: "builder",
+    categoryFilter: "all",
+    editingKey: null,
+    overrides: {}
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDate(iso, fmt) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if (!m) return iso;
+    if (fmt === "iso") return iso;
+    if (fmt === "eu") return m[3] + "/" + m[2] + "/" + m[1];
+    return MONTHS[Number(m[2]) - 1] + " " + Number(m[3]) + ", " + m[1];
+  }
+
+  function autoCategory(issue) {
+    const labels = (issue.labels || []).map((l) => l.toLowerCase());
+    const type = (issue.issueType || "").toLowerCase();
+    if (labels.some((l) => EXCLUDED_LABELS.has(l)) || EXCLUDED_TYPES.has(type)) return "excluded";
+    if (labels.some((l) => BREAKING_LABELS.has(l))) return "breaking";
+    if (FIX_TYPES.has(type) || labels.some((l) => FIX_LABELS.has(l))) return "fix";
+    if (FEATURE_TYPES.has(type) || labels.some((l) => FEATURE_LABELS.has(l))) return "feature";
+    return "improvement";
+  }
+
+  function categorize(issue) {
+    const auto = autoCategory(issue);
+    const ov = state.overrides[issue.key];
+    let cat = auto;
+    if (ov) {
+      if (ov.excluded === true) cat = "excluded";
+      else if (ov.excluded === false) cat = ov.category || (auto === "excluded" ? "improvement" : auto);
+      else if (ov.category && cat !== "excluded") cat = ov.category;
+    }
+    const customSummary = (ov && ov.customSummary ? ov.customSummary : "").trim();
+    const customerNote = (ov && ov.customerNote !== undefined ? ov.customerNote : issue.customerNote || "").trim();
+    const effectiveSummary = customSummary || issue.summary;
+    const isExcluded = cat === "excluded";
+    const customerReady = !isExcluded && (Boolean(customSummary) || Boolean(customerNote) || (effectiveSummary.length >= 12 && !INTERNAL_PREFIX.test(effectiveSummary)));
+    return { ...issue, category: cat, autoCategory: auto, effectiveSummary, customerNote, hasCustomSummary: Boolean(customSummary), isExcluded, customerReady };
+  }
+
+  function getActiveRelease() {
+    return RELEASES.find((r) => r.id === state.releaseId) || RELEASES[0];
+  }
+
+  function getActiveTemplate() {
+    return state.templates.find((t) => t.id === state.templateId) || state.templates[0];
+  }
+
+  function getCategorized() {
+    return getActiveRelease().issues.map(categorize);
+  }
+
+  function computeStats(items) {
+    let included = 0, excluded = 0, breaking = 0, feature = 0, improvement = 0, fix = 0, ready = 0, pts = 0;
+    for (const i of items) {
+      if (i.isExcluded) { excluded++; continue; }
+      included++;
+      if (i.category === "breaking") breaking++;
+      else if (i.category === "feature") feature++;
+      else if (i.category === "improvement") improvement++;
+      else if (i.category === "fix") fix++;
+      if (i.customerReady) ready++;
+      if (typeof i.storyPoints === "number") pts += i.storyPoints;
+    }
+    const coverage = included === 0 ? 100 : Math.round((ready / included) * 100);
+    return { total: items.length, included, excluded, breaking, feature, improvement, fix, ready, coverage, pts };
+  }
+
+  function interpolate(text, rel, dateStr) {
+    return text
+      .replace(/{{version}}/g, rel.name)
+      .replace(/{{date}}/g, dateStr)
+      .replace(/{{projectKey}}/g, rel.projectKey)
+      .replace(/{{projectName}}/g, rel.projectName);
+  }
+
+  function groupItems(included, tpl) {
+    if (tpl.groupBy === "component") {
+      const map = new Map();
+      for (const i of included) {
+        const c = (i.components && i.components[0]) || "General";
+        if (!map.has(c)) map.set(c, []);
+        map.get(c).push(i);
+      }
+      return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0])).map(([title, items]) => ({ id: title.toLowerCase(), title, items }));
+    }
+    const groups = [];
+    for (const cat of tpl.sectionOrder) {
+      const items = included.filter((i) => i.category === cat);
+      if (items.length) groups.push({ id: cat, title: CATEGORY_LABELS[cat], items });
+    }
+    return groups;
+  }
+
+  function internalMeta(i) {
+    const parts = [];
+    if (i.components && i.components.length) parts.push("Component: " + i.components.join(", "));
+    if (i.assignee) parts.push("Assignee: " + i.assignee);
+    if (typeof i.storyPoints === "number") parts.push(i.storyPoints + " pts");
+    if (i.prNote) parts.push(i.prNote);
+    return parts;
+  }
+
+  function generateExport(format) {
+    const rel = getActiveRelease();
+    const tpl = getActiveTemplate();
+    const all = getCategorized();
+    const included = all.filter((i) => !i.isExcluded);
+    const stats = computeStats(all);
+    const dateStr = formatDate(rel.releaseDate, tpl.dateFormat);
+    const title = interpolate(tpl.headerTitle, rel, dateStr);
+    const intro = interpolate(tpl.introText, rel, dateStr);
+    const footer = interpolate(tpl.footerText, rel, dateStr);
+    const statsLine = tpl.includeStatsBanner
+      ? (state.audience === "customer"
+        ? stats.included + " updates shipped · " + stats.feature + " new features · " + stats.improvement + " improvements · " + stats.fix + " bug fixes" + (stats.breaking ? " · " + stats.breaking + " breaking changes" : "")
+        : stats.included + " included (" + stats.excluded + " internal excluded) · " + stats.pts + " story pts · " + stats.coverage + "% customer-ready")
+      : "";
+    const groups = groupItems(included, tpl);
+
+    if (format === "markdown") {
+      const lines = ["# " + title, "_Released on " + dateStr + "_"];
+      if (statsLine) lines.push("", "> " + statsLine);
+      if (intro) lines.push("", intro);
+      for (const g of groups) {
+        lines.push("", "## " + g.title, "");
+        for (const i of g.items) {
+          if (state.audience === "customer") {
+            lines.push("- **" + i.effectiveSummary + "**");
+            if (i.customerNote) lines.push("  " + i.customerNote);
+          } else {
+            const m = internalMeta(i);
+            lines.push("- **[" + i.key + "]** " + i.effectiveSummary + (m.length ? " — _" + m.join(" | ") + "_" : ""));
+            if (i.customerNote) lines.push("  Note: " + i.customerNote);
+          }
+        }
+      }
+      if (footer) lines.push("", "---", "", footer);
+      return lines.join("\n");
+    }
+
+    if (format === "html") {
+      const badgeColors = {
+        breaking: ["#FFEBE6", "#BF2600"],
+        feature: ["#DEEBFF", "#0747A6"],
+        improvement: ["#E3FCEF", "#006644"],
+        fix: ["#FFF0B3", "#7F5F01"]
+      };
+      const out = ['<article class="cn-release-notes" style="font-family:Inter,-apple-system,sans-serif;color:#172B4D;line-height:1.6;">'];
+      out.push('  <header style="border-bottom:1px solid #DFE1E6;padding-bottom:14px;margin-bottom:18px;">');
+      out.push('    <h1 style="margin:0 0 4px;font-size:22px;color:#172B4D;">' + escapeHtml(title) + '</h1>');
+      out.push('    <p style="margin:0;font-size:12.5px;color:#626F86;">Released on ' + escapeHtml(dateStr) + '</p>');
+      if (statsLine) out.push('    <div style="margin-top:10px;padding:7px 11px;background:#F4F5F7;border:1px solid #DFE1E6;border-radius:4px;font-size:12.5px;color:#44546F;">' + escapeHtml(statsLine) + '</div>');
+      if (intro) out.push('    <p style="margin:10px 0 0;font-size:14px;color:#44546F;">' + escapeHtml(intro) + '</p>');
+      out.push('  </header>');
+      for (const g of groups) {
+        const [bg, fg] = badgeColors[g.id] || ["#F4F5F7", "#172B4D"];
+        out.push('  <section style="margin-bottom:18px;">');
+        out.push('    <h2 style="margin:0 0 8px;font-size:13px;display:inline-block;padding:2px 10px;border-radius:999px;background:' + bg + ';color:' + fg + ';">' + escapeHtml(g.title) + '</h2>');
+        out.push('    <ul style="margin:6px 0 0;padding-left:20px;font-size:13.5px;">');
+        for (const i of g.items) {
+          const note = i.customerNote ? '<div style="font-size:12.5px;color:#44546F;margin-top:2px;">' + escapeHtml(i.customerNote) + '</div>' : '';
+          if (state.audience === "customer") {
+            out.push('      <li style="margin-bottom:7px;"><strong>' + escapeHtml(i.effectiveSummary) + '</strong>' + note + '</li>');
+          } else {
+            const m = internalMeta(i);
+            out.push('      <li style="margin-bottom:7px;"><code style="background:#F4F5F7;padding:1px 5px;border-radius:3px;font-size:12px;">' + escapeHtml(i.key) + '</code> <strong>' + escapeHtml(i.effectiveSummary) + '</strong> <span style="font-size:12px;color:#626F86;">(' + escapeHtml(m.join(" · ")) + ')</span>' + note + '</li>');
+          }
+        }
+        out.push('    </ul>');
+        out.push('  </section>');
+      }
+      if (footer) out.push('  <footer style="border-top:1px solid #DFE1E6;padding-top:12px;margin-top:18px;font-size:12.5px;color:#626F86;">' + escapeHtml(footer) + '</footer>');
+      out.push('</article>');
+      return out.join("\n");
+    }
+
+    if (format === "slack") {
+      const icons = { breaking: ":rotating_light:", feature: ":sparkles:", improvement: ":rocket:", fix: ":wrench:" };
+      const lines = ["*" + title + "*", "_Released on " + dateStr + "_"];
+      if (statsLine) lines.push("> " + statsLine);
+      if (intro) lines.push("", intro);
+      for (const g of groups) {
+        lines.push("", (icons[g.id] || ":package:") + " *" + g.title + "*");
+        for (const i of g.items) {
+          if (state.audience === "customer") {
+            lines.push("• " + i.effectiveSummary);
+            if (i.customerNote) lines.push("   _" + i.customerNote + "_");
+          } else {
+            const m = internalMeta(i);
+            lines.push("• `" + i.key + "` " + i.effectiveSummary + (m.length ? " _(" + m.join(" | ") + ")_" : ""));
+          }
+        }
+      }
+      if (footer) lines.push("", "_" + footer + "_");
+      return lines.join("\n");
+    }
+
+    // confluence
+    const colors = { breaking: "Red", feature: "Blue", improvement: "Green", fix: "Yellow" };
+    const parts = ["<h1>" + escapeHtml(title) + "</h1>", "<p><em>Released on " + escapeHtml(dateStr) + "</em></p>"];
+    if (statsLine) parts.push('<ac:structured-macro ac:name="info"><ac:rich-text-body><p>' + escapeHtml(statsLine) + '</p></ac:rich-text-body></ac:structured-macro>');
+    if (intro) parts.push("<p>" + escapeHtml(intro) + "</p>");
+    for (const g of groups) {
+      parts.push('<h2><ac:structured-macro ac:name="status"><ac:parameter ac:name="colour">' + (colors[g.id] || "Grey") + '</ac:parameter><ac:parameter ac:name="title">' + escapeHtml(g.title) + '</ac:parameter></ac:structured-macro></h2>');
+      parts.push("<ul>");
+      for (const i of g.items) {
+        if (state.audience === "customer") {
+          parts.push("  <li><strong>" + escapeHtml(i.effectiveSummary) + "</strong></li>");
+        } else {
+          const m = internalMeta(i);
+          parts.push("  <li><code>" + escapeHtml(i.key) + "</code> <strong>" + escapeHtml(i.effectiveSummary) + "</strong> <em>(" + escapeHtml(m.join(" · ")) + ")</em></li>");
+        }
+      }
+      parts.push("</ul>");
+    }
+    if (footer) parts.push("<hr/>", "<p><em>" + escapeHtml(footer) + "</em></p>");
+    return parts.join("\n");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function renderSelects() {
+    const relSel = document.getElementById("releaseSelect");
+    relSel.innerHTML = RELEASES.map((r) =>
+      '<option value="' + escapeHtml(r.id) + '"' + (r.id === state.releaseId ? " selected" : "") + '>' + escapeHtml(r.name + " — " + r.subtitle) + '</option>'
+    ).join("");
+
+    const tplSel = document.getElementById("templateSelect");
+    tplSel.innerHTML = state.templates.map((t) =>
+      '<option value="' + escapeHtml(t.id) + '"' + (t.id === state.templateId ? " selected" : "") + '>Template: ' + escapeHtml(t.name) + '</option>'
+    ).join("");
+  }
+
+  function renderKpis(stats) {
+    document.getElementById("kpiStrip").innerHTML = [
+      { label: "Total Issues", val: stats.total, cls: "" },
+      { label: "Included", val: stats.included, cls: "accent" },
+      { label: "Features", val: stats.feature, cls: "" },
+      { label: "Bug Fixes", val: stats.fix, cls: "" },
+      { label: "Breaking", val: stats.breaking, cls: stats.breaking ? "red" : "" },
+      { label: "Customer-Ready", val: stats.coverage + "%", cls: "green" }
+    ].map((k) => '<div class="kpi-card"><div class="kpi-label">' + k.label + '</div><div class="kpi-val ' + k.cls + '">' + k.val + '</div></div>').join("");
+  }
+
+  function renderLeftPane(items) {
+    const pane = document.getElementById("leftPane");
+    if (state.view === "templates") {
+      const tpl = getActiveTemplate();
+      pane.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<h2 style="margin:0;font-size:15px;">Template Editor (Forge Storage)</h2>' +
+          '<span class="badge info">' + escapeHtml(tpl.groupBy === "component" ? "Grouped by Component" : "Grouped by Category") + '</span>' +
+        '</div>' +
+        '<div class="template-form">' +
+          '<div class="field-group"><label for="tplName">Template Name</label><input id="tplName" class="text-input" value="' + escapeHtml(tpl.name) + '" /></div>' +
+          '<div class="field-group"><label for="tplHeader">Header Title</label><input id="tplHeader" class="text-input" value="' + escapeHtml(tpl.headerTitle) + '" /></div>' +
+          '<div class="field-group"><label for="tplIntro">Intro Paragraph</label><textarea id="tplIntro" class="textarea-input" rows="2">' + escapeHtml(tpl.introText) + '</textarea></div>' +
+          '<div class="field-group"><label for="tplFooter">Footer Note</label><input id="tplFooter" class="text-input" value="' + escapeHtml(tpl.footerText) + '" /></div>' +
+          '<div class="field-row">' +
+            '<div class="field-group"><label for="tplDateFmt">Date Format</label><select id="tplDateFmt" class="select-input">' +
+              '<option value="long"' + (tpl.dateFormat === "long" ? " selected" : "") + '>Long (December 23, 2026)</option>' +
+              '<option value="iso"' + (tpl.dateFormat === "iso" ? " selected" : "") + '>ISO (2026-12-23)</option>' +
+              '<option value="eu"' + (tpl.dateFormat === "eu" ? " selected" : "") + '>EU (23/12/2026)</option>' +
+            '</select></div>' +
+            '<div class="field-group"><label for="tplGroupBy">Group Issues By</label><select id="tplGroupBy" class="select-input">' +
+              '<option value="category"' + (tpl.groupBy === "category" ? " selected" : "") + '>Release Category</option>' +
+              '<option value="component"' + (tpl.groupBy === "component" ? " selected" : "") + '>Jira Component</option>' +
+            '</select></div>' +
+          '</div>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#172b4d;cursor:pointer;">' +
+            '<input id="tplStatsBanner" type="checkbox"' + (tpl.includeStatsBanner ? " checked" : "") + ' /> Include release summary stats banner' +
+          '</label>' +
+          '<div style="display:flex;gap:8px;margin-top:4px;">' +
+            '<button id="btnSaveTpl" type="button" class="btn primary sm">Save Template</button>' +
+            '<button id="btnNewTpl" type="button" class="btn sm">Duplicate as Custom</button>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById("btnSaveTpl").addEventListener("click", () => {
+        tpl.name = document.getElementById("tplName").value.trim() || tpl.name;
+        tpl.headerTitle = document.getElementById("tplHeader").value;
+        tpl.introText = document.getElementById("tplIntro").value;
+        tpl.footerText = document.getElementById("tplFooter").value;
+        tpl.dateFormat = document.getElementById("tplDateFmt").value;
+        tpl.groupBy = document.getElementById("tplGroupBy").value;
+        tpl.includeStatsBanner = document.getElementById("tplStatsBanner").checked;
+        renderAll();
+        showToast("Template saved to Forge Storage");
+      });
+
+      document.getElementById("btnNewTpl").addEventListener("click", () => {
+        const copy = {
+          ...tpl,
+          id: "custom-" + Date.now(),
+          name: tpl.name + " (Custom)",
+          sectionOrder: [...tpl.sectionOrder]
+        };
+        state.templates.push(copy);
+        state.templateId = copy.id;
+        renderAll();
+        showToast("Created custom template");
+      });
+      return;
+    }
+
+    const filters = [
+      { id: "all", label: "All (" + items.length + ")" },
+      { id: "breaking", label: "Breaking" },
+      { id: "feature", label: "Features" },
+      { id: "improvement", label: "Improvements" },
+      { id: "fix", label: "Bug Fixes" },
+      { id: "excluded", label: "Excluded" }
+    ];
+
+    const filtered = state.categoryFilter === "all"
+      ? items
+      : items.filter((i) => i.category === state.categoryFilter);
+
+    pane.innerHTML =
+      '<div class="filter-pills">' +
+        filters.map((f) => '<button type="button" class="pill-btn' + (state.categoryFilter === f.id ? " active" : "") + '" data-cat="' + f.id + '">' + f.label + '</button>').join("") +
+      '</div>' +
+      '<div class="issue-list">' +
+        filtered.map((i) => {
+          const isEdit = state.editingKey === i.key;
+          return '<div class="issue-row' + (i.isExcluded ? " excluded" : "") + (isEdit ? " editing" : "") + '">' +
+            '<div class="issue-top">' +
+              '<div class="issue-left-meta">' +
+                '<input type="checkbox" class="chk-include" data-key="' + escapeHtml(i.key) + '"' + (!i.isExcluded ? " checked" : "") + ' title="Include in release notes" />' +
+                '<span class="issue-key">' + escapeHtml(i.key) + '</span>' +
+                '<span class="cat-tag cat-' + i.category + '">' + escapeHtml(CATEGORY_LABELS[i.category]) + '</span>' +
+                (i.hasCustomSummary ? '<span class="badge info" style="font-size:10px;padding:1px 6px;">Edited</span>' : '') +
+              '</div>' +
+              '<button type="button" class="btn sm btn-edit-issue" data-key="' + escapeHtml(i.key) + '">' + (isEdit ? "Close" : "Override") + '</button>' +
+            '</div>' +
+            '<p class="issue-summary">' + escapeHtml(i.effectiveSummary) + '</p>' +
+            '<div class="issue-sub">' +
+              '<span>' + escapeHtml(i.issueType) + '</span>' +
+              '<span>' + escapeHtml((i.components || []).join(", ") || "General") + '</span>' +
+              '<span>' + escapeHtml(i.assignee || "Unassigned") + '</span>' +
+              (typeof i.storyPoints === "number" ? '<span>' + i.storyPoints + ' pts</span>' : '') +
+            '</div>' +
+            (isEdit ? (
+              '<div class="inline-editor">' +
+                '<div><label>Customer-Facing Summary Override</label><input class="text-input" id="editSummaryInput" style="width:100%;" value="' + escapeHtml(i.effectiveSummary) + '" /></div>' +
+                '<div><label>Category Override</label><select class="select-input" id="editCategorySelect" style="width:100%;">' +
+                  '<option value="breaking"' + (i.category === "breaking" ? " selected" : "") + '>Breaking Changes</option>' +
+                  '<option value="feature"' + (i.category === "feature" ? " selected" : "") + '>New Features</option>' +
+                  '<option value="improvement"' + (i.category === "improvement" ? " selected" : "") + '>Improvements</option>' +
+                  '<option value="fix"' + (i.category === "fix" ? " selected" : "") + '>Bug Fixes</option>' +
+                '</select></div>' +
+                '<div><label>Optional Customer Note / Migration Hint</label><input class="text-input" id="editNoteInput" style="width:100%;" value="' + escapeHtml(i.customerNote) + '" placeholder="e.g. Available to all Business and Enterprise plans." /></div>' +
+                '<div style="display:flex;gap:8px;">' +
+                  '<button type="button" class="btn primary sm" id="btnSaveOverride" data-key="' + escapeHtml(i.key) + '">Save Override</button>' +
+                  '<button type="button" class="btn sm" id="btnResetOverride" data-key="' + escapeHtml(i.key) + '">Reset</button>' +
+                '</div>' +
+              '</div>'
+            ) : '') +
+          '</div>';
+        }).join("") +
+      '</div>';
+
+    pane.querySelectorAll(".pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.categoryFilter = btn.dataset.cat;
+        renderAll();
+      });
+    });
+
+    pane.querySelectorAll(".chk-include").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        const key = chk.dataset.key;
+        state.overrides[key] = { ...(state.overrides[key] || { issueKey: key }), excluded: !chk.checked };
+        renderAll();
+      });
+    });
+
+    pane.querySelectorAll(".btn-edit-issue").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        state.editingKey = state.editingKey === key ? null : key;
+        renderAll();
+      });
+    });
+
+    const saveBtn = document.getElementById("btnSaveOverride");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        const key = saveBtn.dataset.key;
+        state.overrides[key] = {
+          issueKey: key,
+          excluded: false,
+          customSummary: document.getElementById("editSummaryInput").value,
+          category: document.getElementById("editCategorySelect").value,
+          customerNote: document.getElementById("editNoteInput").value
+        };
+        state.editingKey = null;
+        renderAll();
+        showToast("Saved override for " + key);
+      });
+    }
+
+    const resetBtn = document.getElementById("btnResetOverride");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        delete state.overrides[resetBtn.dataset.key];
+        state.editingKey = null;
+        renderAll();
+        showToast("Reset override");
+      });
+    }
+  }
+
+  function renderOutput() {
+    const container = document.getElementById("outputContainer");
+    const content = generateExport(state.format);
+    if (state.format === "html") {
+      container.innerHTML = '<div class="output-html-preview">' + content + '</div>';
+    } else {
+      container.innerHTML = '<pre class="output-code">' + escapeHtml(content) + '</pre>';
+    }
+    document.querySelectorAll(".format-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.format === state.format);
+    });
+  }
+
+  function renderAll() {
+    renderSelects();
+    const items = getCategorized();
+    renderKpis(computeStats(items));
+    renderLeftPane(items);
+    renderOutput();
+    document.getElementById("btnAudienceCustomer").classList.toggle("active", state.audience === "customer");
+    document.getElementById("btnAudienceInternal").classList.toggle("active", state.audience === "internal");
+    document.getElementById("tabBuilder").classList.toggle("active", state.view === "builder");
+    document.getElementById("tabTemplates").classList.toggle("active", state.view === "templates");
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  }
+
+  document.getElementById("releaseSelect").addEventListener("change", (e) => {
+    state.releaseId = e.target.value;
+    state.editingKey = null;
+    renderAll();
+  });
+  document.getElementById("templateSelect").addEventListener("change", (e) => {
+    state.templateId = e.target.value;
+    renderAll();
+  });
+  document.getElementById("btnAudienceCustomer").addEventListener("click", () => {
+    state.audience = "customer";
+    renderAll();
+  });
+  document.getElementById("btnAudienceInternal").addEventListener("click", () => {
+    state.audience = "internal";
+    renderAll();
+  });
+  document.getElementById("tabBuilder").addEventListener("click", () => {
+    state.view = "builder";
+    renderAll();
+  });
+  document.getElementById("tabTemplates").addEventListener("click", () => {
+    state.view = "templates";
+    renderAll();
+  });
+  document.querySelectorAll(".format-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      state.format = tab.dataset.format;
+      renderOutput();
+    });
+  });
+  document.getElementById("btnCopy").addEventListener("click", () => {
+    const text = generateExport(state.format);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("Copied " + state.format.toUpperCase() + " to clipboard")).catch(() => showToast("Copied to clipboard"));
+    } else {
+      showToast("Copied " + state.format.toUpperCase());
+    }
+  });
+  document.getElementById("btnDownloadMd").addEventListener("click", () => {
+    const rel = getActiveRelease();
+    const slug = rel.name.toLowerCase().replace(/[^a-z0-9.-]+/g, "-");
+    downloadFile("release-notes-" + slug + ".md", generateExport("markdown"), "text/markdown;charset=utf-8");
+    showToast("Downloaded release-notes-" + slug + ".md");
+  });
+  document.getElementById("btnDownloadHtml").addEventListener("click", () => {
+    const rel = getActiveRelease();
+    const slug = rel.name.toLowerCase().replace(/[^a-z0-9.-]+/g, "-");
+    const doc = "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><title>" + escapeHtml(rel.name) + " Release Notes</title></head><body style=\"margin:32px auto;max-width:780px;padding:0 16px;\">\n" + generateExport("html") + "\n</body></html>";
+    downloadFile("release-notes-" + slug + ".html", doc, "text/html;charset=utf-8");
+    showToast("Downloaded release-notes-" + slug + ".html");
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
