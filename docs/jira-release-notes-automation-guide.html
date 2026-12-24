@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Automate Jira Release Notes from Versions</title>
+  <meta name="description" content="Step-by-step guide to automate Jira release notes from Fix Versions and Sprints, grouped by category, with customer and internal views and exports.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Pedro Carvalho">
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClearNotes for Jira Cloud">
+  <meta property="og:title" content="How to Automate Jira Release Notes from Versions">
+  <meta property="og:description" content="Step-by-step guide to automate Jira release notes from Fix Versions and Sprints, grouped by category, with customer and internal views and exports.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html">
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearnotes-jira/assets/screenshots/01-release-builder-markdown.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Automate Jira Release Notes from Versions">
+  <meta name="twitter:description" content="Step-by-step guide to automate Jira release notes from Fix Versions and Sprints, grouped by category, with customer and internal views and exports.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item.faq-item { }
+    details.faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--bg); }
+    details.faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .tpl { white-space: pre; }
+    pre.code-block { font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12.5px; background: var(--surface, #f4f5f7); border: 1px solid var(--border); border-radius: 6px; padding: 14px; overflow-x: auto; line-height: 1.5; color: var(--text); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Automate Jira Release Notes from Fix Versions and Sprints",
+      "description": "Step-by-step guide to automate Jira release notes from Fix Versions and Sprints, grouped by category, with customer and internal views and exports.",
+      "author": {
+        "@type": "Person",
+        "name": "Pedro Carvalho"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Day in Portugal",
+        "url": "https://dayinportugal-coder.github.io/"
+      },
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Day in Portugal Hub",
+          "item": "https://dayinportugal-coder.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ClearNotes",
+          "item": "https://dayinportugal-coder.github.io/clearnotes-jira/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Automate Jira Release Notes",
+          "item": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I generate release notes from a sprint instead of a Fix Version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ClearNotes can use either a Fix Version or a Sprint as the source, so sprint-based teams do not need to maintain versions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are issues grouped into categories?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ClearNotes groups issues into Breaking Changes, New Features, Improvements and Bug Fixes using Jira issue types and labels such as breaking-change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I keep internal tickets out of customer release notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sub-tasks, technical debt issues and issues labelled internal, no-release-notes, skip-changelog or chore are excluded automatically, and you can exclude or include any issue with one click."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does rewriting a customer summary change the Jira issue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ClearNotes only has read-only Jira access. Customer wording and exclusions are stored separately in Forge Storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which export formats are available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Markdown, XSS-safe HTML, Slack mrkdwn and Confluence Storage XHTML."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to automate Jira release notes from a Fix Version or Sprint",
+      "description": "Step-by-step guide to automate Jira release notes from Fix Versions and Sprints, grouped by category, with customer and internal views and exports.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Choose the release source",
+          "text": "Select the Fix Version or completed sprint.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review the automatic categories",
+          "text": "Check Breaking Changes, New Features, Improvements and Bug Fixes.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Remove internal work",
+          "text": "Confirm automatic exclusions and adjust with one click.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Rewrite summaries for customers",
+          "text": "Use the Release Note Preview panel on each issue.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html#step-4"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Choose the audience",
+          "text": "Customer-facing view or internal engineering digest.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html#step-5"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Apply a release template",
+          "text": "Set header, section order, date format and grouping.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html#step-6"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Check the coverage score",
+          "text": "Review included issues, breaking changes and customer-ready descriptions.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html#step-7"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 8,
+          "name": "Export to the right channel",
+          "text": "Markdown, HTML, Slack mrkdwn or Confluence Storage XHTML.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html#step-8"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CN</span>
+      <span>ClearNotes</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Jira Cloud</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="docs.html">Docs</a>
+      <a href="security.html">Security</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearNotes</a> &rsaquo;
+      <span>Automate Jira Release Notes</span>
+    </nav>
+
+    <span class="badge info">Step-by-Step Guide</span>
+    <h1>How to Automate Jira Release Notes from Fix Versions and Sprints</h1>
+    <p class="guide-meta">Updated December 24, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 7 min read</p>
+
+    <p class="lead">Writing release notes by hand means copying tickets, regrouping them and rewriting jargon for customers, every release. This guide shows how to prepare Jira data, generate grouped release notes from a Fix Version or Sprint, and export them for customers, Slack and Confluence.</p>
+
+    <h2>Before You Start: Make Release Data Reliable</h2>
+    <p>Automated release notes are only as good as the Jira data behind them. Spend ten minutes on these checks before the first release:</p>
+    <ul>
+      <li><strong>Fix Versions are assigned.</strong> Every issue shipped in the release has the right <code>Fix Version</code>. For sprint-based teams, the sprint itself can be the source.</li>
+      <li><strong>Issue types are consistent.</strong> Bugs are typed as Bug, features as Story or Feature. Categorization relies on this.</li>
+      <li><strong>Internal work is labelled.</strong> Chores, refactors and infrastructure tickets carry a label such as <code>internal</code>, <code>chore</code> or <code>no-release-notes</code>.</li>
+      <li><strong>Breaking changes are flagged.</strong> Use a label such as <code>breaking-change</code> so they are never buried among improvements.</li>
+    </ul>
+
+    <h2>Step-by-Step: Automate Release Notes from a Fix Version or Sprint</h2>
+    <ol>
+      <li id="step-1"><strong>Choose the release source.</strong> Open the <a href="index.html">ClearNotes</a> project page and select the Fix Version (for example <code>2.4.0</code>) or the completed sprint.</li>
+      <li id="step-2"><strong>Review the automatic categories.</strong> ClearNotes groups issues into Breaking Changes, New Features, Improvements and Bug Fixes using issue types and labels. Move any issue that landed in the wrong group.</li>
+      <li id="step-3"><strong>Remove internal work.</strong> Sub-tasks, technical debt and issues labelled <code>internal</code>, <code>no-release-notes</code>, <code>skip-changelog</code> or <code>chore</code> are excluded automatically. Exclude or re-include any other issue with one click.</li>
+      <li id="step-4"><strong>Rewrite summaries for customers.</strong> In the Release Note Preview panel on each issue, turn internal wording such as "Refactor auth middleware to use new token cache" into "Faster, more reliable sign-in". The original Jira summary stays unchanged.</li>
+      <li id="step-5"><strong>Choose the audience.</strong> Switch to the customer-facing view, which hides issue keys, assignees and story points, or the internal engineering digest, which keeps keys, components and PR notes.</li>
+      <li id="step-6"><strong>Apply a release template.</strong> Set the header, intro, footer, section order, date format (ISO, EU or long) and grouping by category or component.</li>
+      <li id="step-7"><strong>Check the coverage score.</strong> Look at included issues, breaking changes, exclusions and the share of items with customer-ready descriptions before publishing.</li>
+      <li id="step-8"><strong>Export to the right channel.</strong> Download or copy Markdown for docs and GitHub, HTML for help centres, Slack mrkdwn for the release channel, or Confluence Storage XHTML for a Confluence page.</li>
+    </ol>
+
+    <h2>Which Export Format Goes Where</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Format</th><th>Best for</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>Markdown (<code>.md</code>)</td><td>GitHub releases, docs sites, README changelogs</td><td>Headings render in your docs tool</td></tr><tr><td>HTML</td><td>Help centres, status pages, customer newsletters</td><td>Output is escaped, so issue text cannot inject markup</td></tr><tr><td>Slack mrkdwn</td><td>Release announcements in team or customer Slack channels</td><td>Keep it to highlights plus a link to full notes</td></tr><tr><td>Confluence Storage XHTML</td><td>Internal release pages in Confluence</td><td>Paste into the Confluence source editor</td></tr>
+</tbody>
+</table>
+</div>
+
+    <h2>Customer-Facing vs. Internal Release Notes</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Element</th><th>Customer-facing</th><th>Internal</th></tr></thead>
+<tbody>
+<tr><td>Issue keys</td><td>Hidden</td><td>Shown</td></tr><tr><td>Assignees and story points</td><td>Hidden</td><td>Shown where useful</td></tr><tr><td>Wording</td><td>Plain language, benefit first</td><td>Technical detail is fine</td></tr><tr><td>Internal chores</td><td>Excluded</td><td>Often included for completeness</td></tr><tr><td>Breaking changes</td><td>Top of the page, with migration steps</td><td>Top of the page, with technical cause</td></tr>
+</tbody>
+</table>
+</div>
+
+    <div class="callout">
+      <strong>Try the flow without installing:</strong> the <a href="demo.html">ClearNotes interactive demo</a> lets you switch versions, edit customer summaries and export Markdown and HTML. ClearNotes is free (&euro;0) for up to 10 Jira Cloud users.
+    </div>
+
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Can I generate release notes from a sprint instead of a Fix Version?</h3>
+      <p>Yes. ClearNotes can use either a Fix Version or a Sprint as the source, so sprint-based teams do not need to maintain versions.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How are issues grouped into categories?</h3>
+      <p>ClearNotes groups issues into Breaking Changes, New Features, Improvements and Bug Fixes using Jira issue types and labels such as breaking-change.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I keep internal tickets out of customer release notes?</h3>
+      <p>Sub-tasks, technical debt issues and issues labelled internal, no-release-notes, skip-changelog or chore are excluded automatically, and you can exclude or include any issue with one click.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does rewriting a customer summary change the Jira issue?</h3>
+      <p>No. ClearNotes only has read-only Jira access. Customer wording and exclusions are stored separately in Forge Storage.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Which export formats are available?</h3>
+      <p>Markdown, XSS-safe HTML, Slack mrkdwn and Confluence Storage XHTML.</p>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3><a href="jira-release-notes-template.html">Jira Release Notes &amp; Changelog Templates</a></h3>
+        <p>Copyable templates for customer changelogs, internal summaries and Slack announcements.</p>
+      </div>
+      <div class="card">
+        <h3><a href="clearnotes-vs-automated-release-notes-jira.html">ClearNotes vs. Release Notes Tools &amp; Manual Exports</a></h3>
+        <p>Compare native Forge release notes with heavy tools and JQL/CSV exports.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">ClearNotes Interactive Demo</a></h3>
+        <p>Switch versions and sprints, edit customer summaries, apply templates and export notes in your browser.</p>
+      </div>
+      <div class="card">
+        <h3><a href="index.html">ClearNotes Overview &amp; Pricing (&euro;)</a></h3>
+        <p>Release notes from Jira Fix Versions and Sprints, exported to Markdown, HTML, Slack and Confluence. Free up to 10 users.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>Browse all Atlassian, monday.com and Google Sheets apps by Day in Portugal.</p>
+      </div>
+    </div>
+  </main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Pedro Carvalho · Day in Portugal · Built 100% on Atlassian Forge</div>
+    <div class="footer-links">
+      <a href="docs.html">Documentation</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

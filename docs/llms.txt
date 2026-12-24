@@ -10,7 +10,7 @@
 - **Product Suite Hub:** https://dayinportugal-coder.github.io/
 - **Support & Contact:** dayinportugal@gmail.com
 - **AI-readable summary (this file):** https://dayinportugal-coder.github.io/clearnotes-jira/llms.txt
-- **Last Updated:** 2026-12-23
+- **Last Updated:** 2026-12-24
 
 ## Key Capabilities
 - Automatic categorization of issues into Breaking Changes, New Features, Improvements and Bug Fixes using Jira issue types and labels.
@@ -31,6 +31,11 @@
 - [Support — ClearNotes for Jira Cloud](https://dayinportugal-coder.github.io/clearnotes-jira/support.html): Support for ClearNotes for Jira Cloud: email support, bug reports, feature requests and licensing questions.
 - [Sitemap](https://dayinportugal-coder.github.io/clearnotes-jira/sitemap.xml): Machine-readable list of all pages.
 - [Product Suite Hub — Day in Portugal Apps](https://dayinportugal-coder.github.io/): All apps by Pedro Carvalho (Day in Portugal).
+
+## Guides & Templates (High-Intent)
+- [How to Automate Jira Release Notes from Fix Versions & Sprints](https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html): Step-by-step guide: categories, internal exclusions, customer wording, audience views and exports to Markdown, HTML, Slack and Confluence.
+- [SaaS Release Notes & Changelog Templates for Jira Cloud](https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-template.html): Copyable templates for customer-facing changelogs, internal stakeholder summaries and Slack release announcements.
+- [ClearNotes vs Heavy Release-Notes Tools & Manual JQL/CSV Exports](https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html): Compare native Forge release notes with larger tools and manual exports on effort, data handling, formats and EUR pricing.
 
 ## Frequently Asked Questions
 - **Does ClearNotes send our Jira issues to any external server?** No. ClearNotes is built 100% on Atlassian Forge (Node.js 24 + Forge Storage) with zero external egress. All issue reading, categorization, and export generation runs inside Atlassian's cloud infrastructure.

@@ -8,4 +8,19 @@
   <url><loc>https://dayinportugal-coder.github.io/clearnotes-jira/terms.html</loc></url>
   <url><loc>https://dayinportugal-coder.github.io/clearnotes-jira/support.html</loc></url>
   <url><loc>https://dayinportugal-coder.github.io/clearnotes-jira/llms.txt</loc></url>
+  <url>
+    <loc>https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-automation-guide.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dayinportugal-coder.github.io/clearnotes-jira/jira-release-notes-template.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

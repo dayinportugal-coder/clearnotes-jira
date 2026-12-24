@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearNotes vs Release Notes Tools for Jira</title>
+  <meta name="description" content="Compare ClearNotes with heavy Jira release-notes tools and manual JQL/CSV exports: Forge execution, per-issue overrides, exports and EUR pricing.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Pedro Carvalho">
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClearNotes for Jira Cloud">
+  <meta property="og:title" content="ClearNotes vs Release Notes Tools for Jira">
+  <meta property="og:description" content="Compare ClearNotes with heavy Jira release-notes tools and manual JQL/CSV exports: Forge execution, per-issue overrides, exports and EUR pricing.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html">
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearnotes-jira/assets/screenshots/02-customer-html-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClearNotes vs Release Notes Tools for Jira">
+  <meta name="twitter:description" content="Compare ClearNotes with heavy Jira release-notes tools and manual JQL/CSV exports: Forge execution, per-issue overrides, exports and EUR pricing.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item.faq-item { }
+    details.faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--bg); }
+    details.faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .tpl { white-space: pre; }
+    pre.code-block { font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12.5px; background: var(--surface, #f4f5f7); border: 1px solid var(--border); border-radius: 6px; padding: 14px; overflow-x: auto; line-height: 1.5; color: var(--text); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ClearNotes vs. Heavy Jira Release-Notes Tools and Manual JQL/CSV Exports",
+      "description": "Compare ClearNotes with heavy Jira release-notes tools and manual JQL/CSV exports: Forge execution, per-issue overrides, exports and EUR pricing.",
+      "author": {
+        "@type": "Person",
+        "name": "Pedro Carvalho"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Day in Portugal",
+        "url": "https://dayinportugal-coder.github.io/"
+      },
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Day in Portugal Hub",
+          "item": "https://dayinportugal-coder.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ClearNotes",
+          "item": "https://dayinportugal-coder.github.io/clearnotes-jira/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ClearNotes Comparison",
+          "item": "https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is exporting Jira issues to CSV enough for release notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It works for small releases, but grouping, removing internal tickets, rewriting for customers and formatting for each channel stay manual every time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ClearNotes run on external servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ClearNotes is built 100% on Atlassian Forge with zero external egress, and uses read-only Jira access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I write customer-friendly text without editing Jira issues?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The per-issue Release Note Preview panel stores customer wording separately, so the original Jira summary stays unchanged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does ClearNotes cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ClearNotes is free (€0) for up to 10 Jira Cloud users, €1.20 per user per month for 11–100 users, with volume discounts down to €0.30 per user per month for 1,001+ users."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is a heavier release-notes tool a better fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When you need marketing features such as public changelog portals, subscriber emails or feeds from several tools beyond Jira."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to choose a Jira release notes approach",
+      "description": "Compare ClearNotes with heavy Jira release-notes tools and manual JQL/CSV exports: Forge execution, per-issue overrides, exports and EUR pricing.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Count the time spent per release",
+          "text": "Include exporting, grouping, rewriting and formatting.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "List the channels you publish to",
+          "text": "Docs, help centre, Slack and Confluence.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Check data handling",
+          "text": "Forge app or external servers.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Compare cost in euros",
+          "text": "Include staff time for manual exports.",
+          "url": "https://dayinportugal-coder.github.io/clearnotes-jira/clearnotes-vs-automated-release-notes-jira.html#step-4"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CN</span>
+      <span>ClearNotes</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Jira Cloud</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="docs.html">Docs</a>
+      <a href="security.html">Security</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearNotes</a> &rsaquo;
+      <span>ClearNotes Comparison</span>
+    </nav>
+
+    <span class="badge info">Comparison</span>
+    <h1>ClearNotes vs. Heavy Jira Release-Notes Tools and Manual JQL/CSV Exports</h1>
+    <p class="guide-meta">Updated December 24, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 6 min read</p>
+
+    <p class="lead">Teams that publish release notes from Jira usually pick one of three routes: manual JQL and CSV exports, a larger release-notes product, or a native Jira app. This comparison explains the trade-offs in effort, data handling, exports and price.</p>
+
+    <h2>Three Common Ways Teams Produce Jira Release Notes</h2>
+    <ul>
+      <li><strong>Manual JQL and CSV export:</strong> run <code>fixVersion = "2.4.0"</code>, export to CSV, then group and rewrite rows in a spreadsheet or document. It costs nothing extra but takes time every release and depends on one person's formatting.</li>
+      <li><strong>Heavy release-notes or changelog tools:</strong> fuller products that may add portals, email campaigns or cross-tool feeds. They can be a good fit for marketing-led release communication, but often bring more configuration and, in some cases, sync Jira data to external services.</li>
+      <li><strong>Native Forge app (ClearNotes):</strong> builds notes from Fix Versions and Sprints inside Jira, with per-issue customer wording and exports to Markdown, HTML, Slack and Confluence.</li>
+    </ul>
+
+    <h2>Comparison Table</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Criterion</th><th>ClearNotes for Jira Cloud</th><th>Manual JQL + CSV export</th><th>Heavier release-notes tools (typical trade-offs)</th></tr></thead>
+<tbody>
+<tr><td><strong>Grouping</strong></td><td>Automatic: Breaking Changes, New Features, Improvements, Bug Fixes</td><td>Manual sorting in a spreadsheet</td><td>Usually automatic; depth varies</td></tr><tr><td><strong>Customer vs. internal view</strong></td><td>One switch; customer view hides keys, assignees and story points</td><td>Manual copy editing</td><td>Varies by product</td></tr><tr><td><strong>Per-issue customer wording</strong></td><td>Override panel on each issue; original Jira summary unchanged</td><td>Rewritten in the document each time</td><td>Often available</td></tr><tr><td><strong>Excluding internal chores</strong></td><td>Automatic by label and type, plus one-click overrides</td><td>Manual deletion of rows</td><td>Usually rule-based</td></tr><tr><td><strong>Export formats</strong></td><td>Markdown, HTML, Slack mrkdwn, Confluence Storage XHTML</td><td>CSV, then manual conversion</td><td>Varies; some focus on hosted changelog pages</td></tr><tr><td><strong>Where it runs</strong></td><td>100% on Atlassian Forge; zero external servers, read-only <code>read:jira-work</code></td><td>Inside Jira and your spreadsheet</td><td>Some tools process data on vendor servers</td></tr><tr><td><strong>Repeatability</strong></td><td>Saved templates for header, section order, date format and grouping</td><td>Depends on the person doing it</td><td>Usually templated</td></tr><tr><td><strong>Price</strong></td><td>Free (&euro;0) up to 10 users, then from &euro;1.20 per user / month</td><td>&euro;0 in licences, paid in staff time</td><td>Varies by vendor and tier; check current pricing</td></tr>
+</tbody>
+</table>
+</div>
+
+    <h2>ClearNotes Pricing in Euros</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Jira Cloud user tier</th><th>Monthly price</th><th>Annual price</th></tr></thead>
+<tbody>
+<tr><td>Up to 10 users</td><td><strong>Free (&euro;0)</strong></td><td><strong>Free (&euro;0)</strong></td></tr><tr><td>11 &ndash; 100 users</td><td><strong>&euro;1.20</strong> / user / month</td><td><strong>&euro;12.00</strong> / user / year</td></tr><tr><td>101 &ndash; 250 users</td><td><strong>&euro;0.90</strong> / user / month</td><td><strong>&euro;9.00</strong> / user / year</td></tr><tr><td>251 &ndash; 1,000 users</td><td><strong>&euro;0.55</strong> / user / month</td><td><strong>&euro;5.50</strong> / user / year</td></tr><tr><td>1,001+ users</td><td><strong>&euro;0.30</strong> / user / month</td><td><strong>&euro;3.00</strong> / user / year</td></tr>
+</tbody>
+</table>
+</div>
+
+    <h2>How to Choose in Four Steps</h2>
+    <ol>
+      <li id="step-1"><strong>Count the time spent per release today.</strong> Include exporting, grouping, rewriting and formatting for each channel.</li>
+      <li id="step-2"><strong>List the channels you publish to.</strong> Docs, help centre, Slack and Confluence each need a different format.</li>
+      <li id="step-3"><strong>Check data handling.</strong> Ask whether the tool runs on Atlassian Forge or copies Jira data to external servers.</li>
+      <li id="step-4"><strong>Compare cost in euros for your user tier.</strong> Include the staff time of manual exports, not only licence prices.</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Compare on your own terms:</strong> try the <a href="demo.html">ClearNotes interactive demo</a> and export the same release in all four formats.
+    </div>
+
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Is exporting Jira issues to CSV enough for release notes?</h3>
+      <p>It works for small releases, but grouping, removing internal tickets, rewriting for customers and formatting for each channel stay manual every time.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does ClearNotes run on external servers?</h3>
+      <p>No. ClearNotes is built 100% on Atlassian Forge with zero external egress, and uses read-only Jira access.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I write customer-friendly text without editing Jira issues?</h3>
+      <p>Yes. The per-issue Release Note Preview panel stores customer wording separately, so the original Jira summary stays unchanged.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How much does ClearNotes cost?</h3>
+      <p>ClearNotes is free (€0) for up to 10 Jira Cloud users, €1.20 per user per month for 11–100 users, with volume discounts down to €0.30 per user per month for 1,001+ users.</p>
+    </div>
+    <div class="faq-item">
+      <h3>When is a heavier release-notes tool a better fit?</h3>
+      <p>When you need marketing features such as public changelog portals, subscriber emails or feeds from several tools beyond Jira.</p>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3><a href="jira-release-notes-automation-guide.html">How to Automate Jira Release Notes</a></h3>
+        <p>Step-by-step guide from Fix Versions and Sprints to published notes.</p>
+      </div>
+      <div class="card">
+        <h3><a href="jira-release-notes-template.html">Jira Release Notes &amp; Changelog Templates</a></h3>
+        <p>Copyable templates for customers, stakeholders and Slack.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">ClearNotes Interactive Demo</a></h3>
+        <p>Switch versions and sprints, edit customer summaries, apply templates and export notes in your browser.</p>
+      </div>
+      <div class="card">
+        <h3><a href="index.html">ClearNotes Overview &amp; Pricing (&euro;)</a></h3>
+        <p>Release notes from Jira Fix Versions and Sprints, exported to Markdown, HTML, Slack and Confluence. Free up to 10 users.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>Browse all Atlassian, monday.com and Google Sheets apps by Day in Portugal.</p>
+      </div>
+    </div>
+  </main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Pedro Carvalho · Day in Portugal · Built 100% on Atlassian Forge</div>
+    <div class="footer-links">
+      <a href="docs.html">Documentation</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
