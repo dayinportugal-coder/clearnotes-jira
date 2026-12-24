@@ -22,9 +22,9 @@ import ForgeReconciler, {
   useProductContext,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
-import { CATEGORY_LABELS } from "../shared/categorizer.js";
-import { formatReleaseNotes } from "../shared/formatter.js";
-import { getDefaultTemplate } from "../shared/templates.js";
+import { CATEGORY_LABELS } from "../shared/categorizer";
+import { formatReleaseNotes } from "../shared/formatter";
+import { getDefaultTemplate } from "../shared/templates";
 import type {
   AudienceMode,
   CategorizedIssue,
@@ -33,7 +33,7 @@ import type {
   ReleaseStats,
   ReleaseTemplate,
   VisibleCategory,
-} from "../shared/types.js";
+} from "../shared/types";
 
 interface VersionItem {
   id: string;

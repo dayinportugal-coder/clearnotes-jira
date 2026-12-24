@@ -1,4 +1,4 @@
-import type { CategorizedIssue, ReleaseStats } from "./types.js";
+import type { CategorizedIssue, ReleaseStats } from "./types";
 
 export function computeReleaseStats(issues: CategorizedIssue[]): ReleaseStats {
   let includedIssues = 0;

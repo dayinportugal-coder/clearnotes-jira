@@ -16,8 +16,8 @@ import ForgeReconciler, {
   useProductContext,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
-import { CATEGORY_LABELS } from "../shared/categorizer.js";
-import type { CategorizedIssue, IssueOverride, VisibleCategory } from "../shared/types.js";
+import { CATEGORY_LABELS } from "../shared/categorizer";
+import type { CategorizedIssue, IssueOverride, VisibleCategory } from "../shared/types";
 
 interface IssuePreviewPayload {
   issue: CategorizedIssue;

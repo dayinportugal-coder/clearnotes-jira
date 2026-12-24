@@ -4,7 +4,7 @@ import type {
   JiraIssueInput,
   ReleaseCategory,
   VisibleCategory,
-} from "./types.js";
+} from "./types";
 
 export const CATEGORY_LABELS: Record<ReleaseCategory, string> = {
   breaking: "Breaking Changes",

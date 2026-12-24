@@ -5,10 +5,10 @@ import type {
   ReleaseMetadata,
   ReleaseTemplate,
   VisibleCategory,
-} from "./types.js";
-import { CATEGORY_LABELS } from "./categorizer.js";
-import { computeReleaseStats } from "./stats.js";
-import { formatReleaseDate, sanitizeSectionOrder } from "./templates.js";
+} from "./types";
+import { CATEGORY_LABELS } from "./categorizer";
+import { computeReleaseStats } from "./stats";
+import { formatReleaseDate, sanitizeSectionOrder } from "./templates";
 
 export interface FormatOptions {
   format: ExportFormat;

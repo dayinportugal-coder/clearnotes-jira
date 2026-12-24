@@ -33,4 +33,4 @@ app:
     enabled: true
   runtime:
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/8aa2c75f-8752-4053-8281-be4c244264bb

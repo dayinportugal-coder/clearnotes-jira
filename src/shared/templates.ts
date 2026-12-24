@@ -1,5 +1,5 @@
-import type { DateFormatOption, ReleaseTemplate, VisibleCategory } from "./types.js";
-import { DEFAULT_SECTION_ORDER } from "./categorizer.js";
+import type { DateFormatOption, ReleaseTemplate, VisibleCategory } from "./types";
+import { DEFAULT_SECTION_ORDER } from "./categorizer";
 
 export const DEFAULT_TEMPLATES: ReleaseTemplate[] = [
   {

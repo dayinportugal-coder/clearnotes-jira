@@ -1,13 +1,13 @@
 import Resolver from "@forge/resolver";
 import api, { route, storage } from "@forge/api";
-import { categorizeIssue, categorizeIssues } from "../shared/categorizer.js";
-import { formatReleaseNotes } from "../shared/formatter.js";
-import { computeReleaseStats } from "../shared/stats.js";
+import { categorizeIssue, categorizeIssues } from "../shared/categorizer";
+import { formatReleaseNotes } from "../shared/formatter";
+import { computeReleaseStats } from "../shared/stats";
 import {
   getDefaultTemplate,
   mergeTemplates,
   validateTemplate,
-} from "../shared/templates.js";
+} from "../shared/templates";
 import type {
   AudienceMode,
   ExportFormat,
@@ -15,7 +15,7 @@ import type {
   JiraIssueInput,
   ReleaseMetadata,
   ReleaseTemplate,
-} from "../shared/types.js";
+} from "../shared/types";
 
 const resolver = new Resolver();
 
